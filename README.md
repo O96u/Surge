@@ -40,6 +40,18 @@ surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSur
 
 模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/meitu-adblock.sgmodule
 
+### 京东比价
+
+京东商品详情页显示慢慢买历史价格。首次使用需安装慢慢买应用，进入「我的」页面捕获 Cookie。
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fjd-price.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/jd-price.sgmodule
+
 模块会归入 **O96u** 分组。
 
 ## 说明
