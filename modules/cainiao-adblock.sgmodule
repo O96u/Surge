@@ -1,0 +1,19 @@
+#!name=菜鸟裹裹去开屏广告
+#!desc=拦截菜鸟裹裹开屏广告使用的广告联盟域名（穿山甲、优量汇、阿里妈妈 tanx、秒针监测），基于 2026-12-22 实机抓包。开屏素材有缓存，启用后需清除 App 缓存或等缓存过期才完全生效。
+#!author=O96u
+#!category=O96u
+
+[Rule]
+# 穿山甲（字节广告联盟）：开屏广告请求与统计上报
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+# 优量汇（腾讯广告联盟）：竞价与广告下发，含 mi.gdt.qq.com
+DOMAIN-SUFFIX,gdt.qq.com,REJECT
+# 阿里妈妈 tanx：广告投放与日志
+DOMAIN-SUFFIX,tanx.com,REJECT
+# 秒针：广告监测
+DOMAIN-SUFFIX,miaozhen.com,REJECT
+# 优酷 ATM 广告监测
+DOMAIN,ipm.atm.youku.com,REJECT
+# 广点通广告素材 CDN（精确域名，不影响抖音图片）
+DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,REJECT
