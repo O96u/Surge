@@ -33,8 +33,8 @@ DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,REJECT
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.nbopen\.miniapp\.recommend\.cpc\.cn data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [Body Rewrite]
-# 开屏广告位响应改写：清空广告数据（materialId 39017 为保留位）
-http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
+# 开屏广告位响应改写：无条件清空广告数据（原社区版保留 materialId 39017，实测该保留位会下发开屏，故去掉）
+http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads '.data = {}'
 
 # 首页搜索栏推广与运营位
 http-response-jq ^https://(cn-acs\.m|e2e-mtop)\.cainiao\.com/gw/mtop\.cainiao\.app\.e2e\.engine\.page\.fetch 'del(.data.data.data.mainSearch.bizData.searchContents, .data.data.data.operationList)'
