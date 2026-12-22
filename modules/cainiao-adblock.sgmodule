@@ -4,20 +4,21 @@
 #!category=O96u
 
 [Rule]
+# 以下规则用 USER-AGENT 限定只对菜鸟裹裹生效，不影响其他 App 的广告/激励视频
 # 穿山甲（字节广告联盟）：开屏广告请求与统计上报
-DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,REJECT
-DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,extended-matching)),REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,extended-matching)),REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao-b.com,extended-matching)),REJECT
 # 优量汇（腾讯广告联盟）：竞价与广告下发，含 mi.gdt.qq.com
-DOMAIN-SUFFIX,gdt.qq.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,gdt.qq.com,extended-matching)),REJECT
 # 阿里妈妈 tanx：广告投放与日志
-DOMAIN-SUFFIX,tanx.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,tanx.com,extended-matching)),REJECT
 # 秒针：广告监测
-DOMAIN-SUFFIX,miaozhen.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN-SUFFIX,miaozhen.com,extended-matching)),REJECT
 # 优酷 ATM 广告监测
-DOMAIN,ipm.atm.youku.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN,ipm.atm.youku.com,extended-matching)),REJECT
 # 广点通广告素材 CDN（精确域名，不影响抖音图片）
-DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,REJECT
+AND,((USER-AGENT,Cainiao4iPhone*),(DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,extended-matching)),REJECT
 
 [URL Rewrite]
 # 菜鸟自营广告位接口（开屏/首页广告下发），域名拦截拦不到，需 MITM 后按路径拒绝
