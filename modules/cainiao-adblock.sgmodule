@@ -1,5 +1,5 @@
 #!name=菜鸟裹裹去开屏广告
-#!desc=拦截菜鸟裹裹开屏广告使用的广告联盟域名（穿山甲、优量汇、阿里妈妈 tanx、秒针监测），基于 2026-12-22 实机抓包。开屏素材有缓存，启用后需清除 App 缓存或等缓存过期才完全生效。
+#!desc=拦截菜鸟裹裹开屏广告：广告联盟域名（穿山甲、优量汇、阿里妈妈 tanx、秒针）+ 菜鸟自营广告接口拒绝与响应改写。基于 2026-12-22 实机抓包，并参考社区模块的接口清单。开屏素材有缓存，启用后需清除 App 缓存，顽固时卸载重装。
 #!author=O96u
 #!category=O96u
 
@@ -23,12 +23,12 @@ DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,REJECT
 # 菜鸟自营广告位接口（开屏/首页广告下发），域名拦截拦不到，需 MITM 后按路径拒绝
 ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.index - reject
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.adkeyword\.get\.cn - reject
-
-[MITM]
-hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com, nbcps-mtop.cainiao.com
 ^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn - reject
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show - reject
 
 [Body Rewrite]
 # 开屏广告位响应改写：清空广告数据（materialId 39017 为保留位）
 http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
+
+[MITM]
+hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com, nbcps-mtop.cainiao.com
