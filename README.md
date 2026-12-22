@@ -1,12 +1,12 @@
 # Surge
 
-个人 Surge 模块与规则仓库，由 Muse 协助维护。
+个人 Surge 模块与规则仓库。
 
 ## 模块
 
 | 模块 | 说明 | 安装链接 |
 |---|---|---|
-| Telegram 跳转 Nagram | 将经过网络的 t.me 链接重写为 tg:// 深链，交给 Nagram 打开 | https://raw.githubusercontent.com/O96u/Surge/main/modules/telegram-to-nagram.sgmodule |
+| Telegram 跳转 Nagram | 将经过网络的 t.me 链接重写为 nagram:// 深链，交给 Nagram 打开 | https://raw.githubusercontent.com/O96u/Surge/main/modules/telegram-to-nagram.sgmodule |
 | 菜鸟裹裹去开屏广告 | 拦截穿山甲、优量汇、tanx 等开屏广告联盟域名 | https://raw.githubusercontent.com/O96u/Surge/main/modules/cainiao-adblock.sgmodule |
 
 在 Surge「模块」中通过链接安装即可。
