@@ -1,0 +1,16 @@
+# Surge
+
+个人 Surge 模块与规则仓库，由 Muse 协助维护。
+
+## 模块
+
+| 模块 | 说明 | 安装链接 |
+|---|---|---|
+| Telegram 跳转 Nagram | 将经过网络的 t.me 链接重写为 tg:// 深链，交给 Nagram 打开 | https://raw.githubusercontent.com/O96u/Surge/main/modules/telegram-to-nagram.sgmodule |
+
+在 Surge「模块」中通过链接安装即可。
+
+## 说明
+
+- 本仓库为公开仓库，只存放规则与模块，不包含任何节点凭证或密钥。
+- 模块更新后 Surge 会按更新间隔自动拉取。

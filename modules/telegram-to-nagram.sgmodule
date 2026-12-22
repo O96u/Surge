@@ -1,0 +1,17 @@
+#!name=Telegram 跳转 Nagram
+#!desc=将经过网络的 t.me 链接重写为 tg:// 深链，交给注册了 tg:// 的客户端（Nagram）打开。注意：App 内点击 t.me Universal Link 时系统直接打开官方 Telegram，不经过网络，本模块拦不到；tg:// 的最终处理 App 由 iOS 决定。
+#!author=O96u
+#!category=跳转
+
+[URL Rewrite]
+# 私有邀请链接 t.me/+xxxx -> tg://join
+^https?://t\.me/\+([A-Za-z0-9_-]+)/?$ tg://join?invite=$1 302
+# 频道/群组消息 t.me/username/123 -> tg://resolve 带 post
+^https?://t\.me/([A-Za-z0-9_]{5,})/(\d+)/?$ tg://resolve?domain=$1&post=$2 302
+# 用户/频道/机器人（带查询参数，如 ?start=xxx）-> tg://resolve 透传参数
+^https?://t\.me/([A-Za-z0-9_]{5,})\?(.+)$ tg://resolve?domain=$1&$2 302
+# 用户/频道/机器人（无参数）
+^https?://t\.me/([A-Za-z0-9_]{5,})/?$ tg://resolve?domain=$1 302
+
+[MITM]
+hostname = %APPEND% t.me
