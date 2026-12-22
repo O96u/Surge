@@ -4,13 +4,43 @@
 
 ## 模块
 
-| 模块 | 说明 | 安装 |
-| --- | --- | --- |
-| Telegram 跳转 Nagram | 将经过网络的 t.me 链接重写为 `nagram://` 深链，强制交给 Nagram 打开 | [一键导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Ftelegram-to-nagram.sgmodule) |
-| 菜鸟裹裹去开屏广告 | 拦截菜鸟自营广告接口与穿山甲、优量汇、tanx 等广告联盟域名 | [一键导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fcainiao-adblock.sgmodule) |
-| 美图秀秀去开屏广告 | 拦截美图自营开屏接口与穿山甲、优量汇、Vungle、Moloco 等广告联盟域名 | [一键导入](surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fmeitu-adblock.sgmodule) |
+### Telegram 跳转 Nagram
 
-在 Surge「模块」中通过链接安装即可，模块会归入 **O96u** 分组。
+将经过网络的 t.me 链接重写为 `nagram://` 深链，强制交给 Nagram 打开
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Ftelegram-to-nagram.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/telegram-to-nagram.sgmodule
+
+### 菜鸟裹裹去开屏广告
+
+拦截菜鸟自营广告接口与穿山甲、优量汇、tanx 等广告联盟域名
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fcainiao-adblock.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/cainiao-adblock.sgmodule
+
+### 美图秀秀去开屏广告
+
+拦截美图自营开屏接口与穿山甲、优量汇、Vungle、Moloco 等广告联盟域名
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fmeitu-adblock.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/meitu-adblock.sgmodule
+
+模块会归入 **O96u** 分组。
 
 ## 说明
 
