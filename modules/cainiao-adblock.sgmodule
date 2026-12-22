@@ -25,4 +25,10 @@ DOMAIN,p5-ex-gddgtc-sign.douyinpic.com,REJECT
 ^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.adkeyword\.get\.cn - reject
 
 [MITM]
-hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com
+hostname = %APPEND% netflow-mtop.cainiao.com, cn-acs.m.cainiao.com, nbcps-mtop.cainiao.com
+^https://nbcps-mtop\.cainiao\.com/gw/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn - reject
+^https://cn-acs\.m\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.m?show - reject
+
+[Body Rewrite]
+# 开屏广告位响应改写：清空广告数据（materialId 39017 为保留位）
+http-response-jq ^https://netflow-mtop\.cainiao\.com/gw/mtop\.cainiao\.guoguo\.nbnetflow\.ads 'if .data.result[0].materialId == "39017" then . else .data = {} end'
