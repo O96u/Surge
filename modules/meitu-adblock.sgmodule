@@ -19,3 +19,16 @@ AND,((USER-AGENT,MTXX/*),(DOMAIN-SUFFIX,moloco.com,extended-matching)),REJECT
 AND,((USER-AGENT,MTXX/*),(DOMAIN-SUFFIX,mobads.baidu.com,extended-matching)),REJECT
 AND,((USER-AGENT,MTXX/*),(DOMAIN,mobads-logs.baidu.com,extended-matching)),REJECT
 AND,((USER-AGENT,MTXX/*),(DOMAIN,mobads-pre-config.cdn.bcebos.com,extended-matching)),REJECT
+# 美图自营广告/推广域名（参考社区模块，域名本身只属于美图，无需 UA 限定）
+DOMAIN-SUFFIX,gg.meitu.com,REJECT
+DOMAIN-SUFFIX,tuiguang.meitu.com,REJECT
+DOMAIN-SUFFIX,adui.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,rabbit.tg.meitu.com,REJECT
+DOMAIN-SUFFIX,message.meitu.com,REJECT
+
+[URL Rewrite]
+# 美图自营开屏接口（kaiping = 开屏）
+^https://mea\.meitudata\.com/kaiping - reject
+
+[MITM]
+hostname = %APPEND% mea.meitudata.com
