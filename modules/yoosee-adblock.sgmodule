@@ -2,7 +2,7 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=7
+#!version=1.0.0
 
 [Rule]
 # 自营广告下发域名（cloudlinks 为有看头自家云，advertise 子域只做广告）

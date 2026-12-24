@@ -2,7 +2,7 @@
 #!desc=将经过网络的 t.me 链接重写为 nagram:// 深链，强制由 Nagram 打开（官方 Telegram 不注册该 scheme）。注意：App 内点击 t.me Universal Link 时系统直接打开官方 Telegram，不经过网络，本模块拦不到；tg:// 的最终处理 App 由 iOS 决定。
 #!author=O96u
 #!category=O96u
-#!version=1
+#!version=1.0.0
 
 [URL Rewrite]
 # 私有邀请链接 t.me/+xxxx -> nagram://join
