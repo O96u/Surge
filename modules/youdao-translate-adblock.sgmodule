@@ -15,6 +15,9 @@ DOMAIN,aaid.uyunad.com,REJECT
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/v2\/request\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/brand\/prefetch\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/request\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+# 抓包补充：缓存开屏素材的有效性校验与曝光上报（不拦则缓存广告照播）
+(?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/brand\/valid\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+(?i)^https:\/\/gorgon\.youdao\.com\/gorgon\/mimpr\.s data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # 首页横幅推广
 (?i)^https:\/\/fanyiguan-server\.youdao\.com\/server\/banner\? data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 # VIP 活动推广
