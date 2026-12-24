@@ -1,19 +1,22 @@
 #!name=有看头去开屏广告
-#!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 联盟通道。不影响摄像头云服务与 P2P 连接。
+#!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
 
 [Rule]
 # 自营广告下发域名（cloudlinks 为有看头自家云，advertise 子域只做广告）
 DOMAIN,advertise.cloudlinks.cn,REJECT
-# 广告联盟用 UA 限定只对有看头生效，避免误杀其他 App 的激励广告
+# UA 限定实测未命中，联盟域名改为不限定拦截（用户其他 App 不依赖这些通道；
+# 穿山甲保留 UA 限定，避免误杀小蚕霸王餐的激励广告）
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
+DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,googlesyndication.com,REJECT
+DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,vungle.com,REJECT
+DOMAIN-SUFFIX,tiktokpangle.us,REJECT
+DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,extended-matching)),REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,tiktokpangle.us,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,doubleclick-cn.net,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,doubleclick.net,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,googlesyndication.com,extended-matching)),REJECT
 
 [MITM]
 hostname = %APPEND% advertise.cloudlinks.cn, notice.cloudlinks.cn, openapi-iot.cloudlinks.cn, trade.cloudlinks.cn, vasapi.cloudlinks.cn
