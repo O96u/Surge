@@ -60,3 +60,15 @@ surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSur
 ```
 
 模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/youdao-translate-adblock.sgmodule
+
+### 有看头去开屏广告
+
+拦截有看头（Yoosee）自营广告域名与穿山甲、Google AdMob 开屏通道
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fyoosee-adblock.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/yoosee-adblock.sgmodule
