@@ -2,7 +2,7 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=1.0.0
+#!version=1.0.1
 
 [Rule]
 # 自营广告下发域名（cloudlinks 为有看头自家云，advertise 子域只做广告）
@@ -18,7 +18,7 @@ DOMAIN-SUFFIX,tiktokpangle.us,REJECT
 DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
 DOMAIN-SUFFIX,edimob.com,REJECT
 DOMAIN-SUFFIX,llyclub.cn,REJECT
-DOMAIN-SUFFIX,facebook.com,REJECT
+DOMAIN,ep2.facebook.com,REJECT
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN-SUFFIX,dcksh.cn,REJECT
 DOMAIN-SUFFIX,sgsxybiz.com,REJECT
