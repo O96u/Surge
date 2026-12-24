@@ -2,7 +2,7 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=5
+#!version=6
 
 [Rule]
 # 自营广告下发域名（cloudlinks 为有看头自家云，advertise 子域只做广告）
@@ -18,12 +18,16 @@ DOMAIN-SUFFIX,tiktokpangle.us,REJECT
 DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
 DOMAIN-SUFFIX,edimob.com,REJECT
 DOMAIN-SUFFIX,llyclub.cn,REJECT
+DOMAIN-SUFFIX,facebook.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,extended-matching)),REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,extended-matching)),REJECT
 
 [Map Local]
 # 聚合 SDK 配置接口：拦掉后缓存开屏创意失效（可能影响小蚕霸王餐，待实测）
 ^https?:\/\/api-access\.pangolin-sdk-toutiao(?:-b|1)?\.com\/api\/ad\/union\/mediation\/config\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
+
+^https?:\/\/openapi-iot\.cloudlinks\.cn\/openapi\/promotion\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
 hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, advertise.cloudlinks.cn, notice.cloudlinks.cn, openapi-iot.cloudlinks.cn, trade.cloudlinks.cn, vasapi.cloudlinks.cn
