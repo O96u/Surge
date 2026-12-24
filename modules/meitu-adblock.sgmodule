@@ -2,6 +2,7 @@
 #!desc=拦截美图秀秀开屏广告使用的广告联盟域名（穿山甲、优量汇、Vungle、Moloco、百度联盟），规则用 USER-AGENT 限定只对美图秀秀生效。基于 2026-12-22 实机抓包。开屏素材有缓存，启用后需清除 App 缓存，顽固时卸载重装。
 #!author=O96u
 #!category=O96u
+#!version=1
 
 [Rule]
 # 以下规则用 USER-AGENT 限定只对美图秀秀生效，不影响其他 App

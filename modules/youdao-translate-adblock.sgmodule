@@ -2,6 +2,7 @@
 #!desc=移除开屏广告、横幅推广，精简首页。参考 son.zhiaon.top 社区模块并结合抓包补充。
 #!author=O96u
 #!category=O96u
+#!version=1
 #!icon=https://cdn.jsdelivr.net/gh/luestr/IconResource@main/App_icon/120px/YoudaoTrans.png
 
 [Rule]
