@@ -2,7 +2,7 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=1.0.3
+#!version=1.0.4
 
 [Rule]
 # 自营广告（cloudlinks 为有看头自家云，advertise 子域只做广告）
@@ -29,4 +29,5 @@ DOMAIN-SUFFIX,sgsxybiz.com,REJECT
 ^https?:\/\/openapi-iot\.cloudlinks\.cn\/openapi\/promotion\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
-hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, advertise.cloudlinks.cn, notice.cloudlinks.cn, openapi-iot.cloudlinks.cn, trade.cloudlinks.cn, vasapi.cloudlinks.cn
+# 仅 Map Local 的两个接口需要解密；其余域名靠规则拦截，不进 MITM
+hostname = %APPEND% api-access.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao1.com, api-access.pangolin-sdk-toutiao-b.com, openapi-iot.cloudlinks.cn
