@@ -15,6 +15,8 @@ DOMAIN-SUFFIX,app-ads-services.com,REJECT
 DOMAIN-SUFFIX,vungle.com,REJECT
 DOMAIN-SUFFIX,tiktokpangle.us,REJECT
 DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
+DOMAIN-SUFFIX,edimob.com,REJECT
+DOMAIN-SUFFIX,llyclub.cn,REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,extended-matching)),REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,extended-matching)),REJECT
 
