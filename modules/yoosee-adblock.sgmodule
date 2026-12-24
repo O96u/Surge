@@ -2,33 +2,31 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=1.0.1
+#!version=1.0.2
 
 [Rule]
-# 自营广告下发域名（cloudlinks 为有看头自家云，advertise 子域只做广告）
+# 自营广告（cloudlinks 为有看头自家云，advertise 子域只做广告）
 DOMAIN,advertise.cloudlinks.cn,REJECT
-# UA 限定实测未命中，联盟域名改为不限定拦截（用户其他 App 不依赖这些通道；
-# 穿山甲保留 UA 限定，避免误杀小蚕霸王餐的激励广告）
+# 广告联盟（均为纯广告域名，全局拦截只影响广告与激励视频，不影响 App 功能；
+# 穿山甲由 Hey小蚕脚本秒空 get_ads，不在此重复拦截以免误杀小蚕激励广告）
 DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
+DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN-SUFFIX,vungle.com,REJECT
 DOMAIN-SUFFIX,tiktokpangle.us,REJECT
 DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,REJECT
 DOMAIN-SUFFIX,edimob.com,REJECT
 DOMAIN-SUFFIX,llyclub.cn,REJECT
-DOMAIN,ep2.facebook.com,REJECT
-DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN-SUFFIX,dcksh.cn,REJECT
 DOMAIN-SUFFIX,sgsxybiz.com,REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao.com,extended-matching)),REJECT
-AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,extended-matching)),REJECT
+DOMAIN,ep2.facebook.com,REJECT
 
 [Map Local]
-# 聚合 SDK 配置接口：拦掉后缓存开屏创意失效（可能影响小蚕霸王餐，待实测）
+# 聚合 SDK 配置接口：拦掉后缓存开屏创意失效（实测不影响小蚕霸王餐）
 ^https?:\/\/api-access\.pangolin-sdk-toutiao(?:-b|1)?\.com\/api\/ad\/union\/mediation\/config\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
-
+# 自家推广浮窗接口
 ^https?:\/\/openapi-iot\.cloudlinks\.cn\/openapi\/promotion\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
 [MITM]
