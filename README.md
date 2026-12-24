@@ -48,3 +48,15 @@ surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSur
 - 去广告模块的通用广告联盟域名规则均用 USER-AGENT 限定，只对目标 App 生效，不误杀其他 App。
 - 开屏广告素材有本地缓存，启用模块后需清除 App 缓存；顽固时卸载重装 App。
 - 模块更新后 Surge 会按更新间隔自动拉取，也可在模块页手动更新。
+
+### 有道翻译官去开屏广告
+
+拦截有道自营广告系统 gorgon 的开屏与横幅推广接口
+
+一键导入（复制到浏览器打开）：
+
+```
+surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FO96u%2FSurge%2Fmain%2Fmodules%2Fyoudao-translate-adblock.sgmodule
+```
+
+模块直链：https://raw.githubusercontent.com/O96u/Surge/main/modules/youdao-translate-adblock.sgmodule
