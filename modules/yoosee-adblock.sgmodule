@@ -14,3 +14,6 @@ AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,tiktokpangle-cdn-us.com,extended-matchi
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,doubleclick-cn.net,extended-matching)),REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,doubleclick.net,extended-matching)),REJECT
 AND,((USER-AGENT,*oosee*),(DOMAIN-SUFFIX,googlesyndication.com,extended-matching)),REJECT
+
+[MITM]
+hostname = %APPEND% advertise.cloudlinks.cn, notice.cloudlinks.cn, openapi-iot.cloudlinks.cn, trade.cloudlinks.cn, vasapi.cloudlinks.cn
