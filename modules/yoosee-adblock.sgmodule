@@ -2,7 +2,7 @@
 #!desc=拦截有看头（Yoosee）开屏广告：自营广告域名与穿山甲、Google AdMob 等联盟通道。不影响摄像头云服务与 P2P 连接。
 #!author=O96u
 #!category=O96u
-#!version=1.0.2
+#!version=1.0.3
 
 [Rule]
 # 自营广告（cloudlinks 为有看头自家云，advertise 子域只做广告）
@@ -21,7 +21,6 @@ DOMAIN-SUFFIX,edimob.com,REJECT
 DOMAIN-SUFFIX,llyclub.cn,REJECT
 DOMAIN-SUFFIX,dcksh.cn,REJECT
 DOMAIN-SUFFIX,sgsxybiz.com,REJECT
-DOMAIN,ep2.facebook.com,REJECT
 
 [Map Local]
 # 聚合 SDK 配置接口：拦掉后缓存开屏创意失效（实测不影响小蚕霸王餐）
